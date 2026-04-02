@@ -1,0 +1,27 @@
+.dashboard-container {
+  padding: 24px;
+}
+
+.date-filter {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .mat-form-field {
+    max-width: 200px;
+  }
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.loading-text {
+  text-align: center;
+  padding: 48px;
+  color: #999;
+}

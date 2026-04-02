@@ -1,0 +1,48 @@
+.alert-item {
+  border-bottom: 1px solid #eee;
+  height: auto !important;
+  padding: 12px 0;
+}
+
+.severity-critical {
+  color: #c62828;
+}
+
+.severity-warning {
+  color: #ef6c00;
+}
+
+.severity-info {
+  color: #1565c0;
+}
+
+.alert-message {
+  font-weight: 500;
+}
+
+.alert-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.alert-source {
+  font-weight: 500;
+  color: #666;
+}
+
+.no-alerts {
+  text-align: center;
+  padding: 24px;
+  color: #999;
+
+  mat-icon {
+    color: #4caf50;
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+}

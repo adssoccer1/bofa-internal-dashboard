@@ -1,0 +1,30 @@
+<div class="dashboard-container">
+  <h2>Operations Dashboard</h2>
+
+  <div class="date-filter" [formGroup]="dateRangeForm">
+    <mat-form-field appearance="outline">
+      <mat-label>Start Date</mat-label>
+      <input matInput [matDatepicker]="startPicker" formControlName="startDate">
+      <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+      <mat-datepicker #startPicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>End Date</mat-label>
+      <input matInput [matDatepicker]="endPicker" formControlName="endDate">
+      <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+      <mat-datepicker #endPicker></mat-datepicker>
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="applyDateFilter()">
+      <mat-icon>filter_list</mat-icon> Apply
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-text">Loading metrics...</div>
+
+  <div class="metrics-grid" *ngIf="!isLoading">
+    <app-metrics-card *ngFor="let metric of metrics" [metric]="metric"></app-metrics-card>
+  </div>
+
+  <h3>System Alerts</h3>
+  <app-alerts-list [alerts]="alerts"></app-alerts-list>
+</div>
