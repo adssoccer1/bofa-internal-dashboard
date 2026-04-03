@@ -2,16 +2,16 @@
   <mat-card-content>
     <mat-list>
       <mat-list-item *ngFor="let alert of alerts" class="alert-item">
-        <mat-icon matListIcon [ngClass]="'severity-' + alert.severity">
+        <mat-icon matListItemIcon [ngClass]="'severity-' + alert.severity">
           {{ getSeverityIcon(alert.severity) }}
         </mat-icon>
-        <div matLine class="alert-message">{{ alert.message }}</div>
-        <div matLine class="alert-meta">
+        <div matListItemTitle class="alert-message">{{ alert.message }}</div>
+        <div matListItemLine class="alert-meta">
           <span class="alert-source">{{ alert.source }}</span>
           <span class="alert-time">{{ alert.timestamp | date:'short' }}</span>
-          <mat-chip-list *ngIf="alert.acknowledged">
-            <mat-chip color="primary" selected>Acknowledged</mat-chip>
-          </mat-chip-list>
+          <mat-chip-set *ngIf="alert.acknowledged">
+            <mat-chip color="primary" highlighted>Acknowledged</mat-chip>
+          </mat-chip-set>
         </div>
       </mat-list-item>
     </mat-list>
